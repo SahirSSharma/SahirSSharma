@@ -47,6 +47,7 @@ foreach (['dark','light'] as $theme) {
         $date = new DateTimeImmutable('2026-12-24 '.$hour.' UTC');
         $svg = paint($date, $theme, $pa + ['wxString'=>'RA'], weeklyCounts($calendar));
         check(str_contains($svg, 'rain calm '.$theme));
+        check(str_contains($svg, 'class="stars"') === (paloAltoSky($date)[0] === 'night'));
         check(str_contains($svg, 'id="orb" transform="translate('));
         check(!str_contains($svg, 'weekly-lights'));
         check(str_contains($svg, 'prefers-reduced-motion'));

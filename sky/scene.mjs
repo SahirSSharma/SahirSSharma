@@ -87,11 +87,12 @@ function landscape(phase) {
   });
   const disk = day ? spot(1116,91,32,sun,1) :
     `<path fill="${sun}" d="M1119 59a32 32 0 1 0 24 49 31 31 0 0 1-24-49"/>`;
+  const starlight = day ? '' : `
+    <g class="stars" opacity="0.98"><g class="flash">${stars}</g>
+    <g class="meteor"><path fill="url(#trail)" d="M540 92l175 -65 -171 67z"/>${spot(540,93,2.3,'white',1)}</g></g>`;
   const atmosphere = `
     <path fill="url(#sky)" d="M0 0h1600v400H0z"/>
-    <ellipse cx="855" cy="275" rx="645" ry="136" fill="url(#dawn)"/>
-    <g class="stars" opacity="${day ? 0 : .98}"><g class="flash">${stars}</g>
-    <g class="meteor"><path fill="url(#trail)" d="M540 92l175 -65 -171 67z"/>${spot(540,93,2.3,'white',1)}</g></g>
+    <ellipse cx="855" cy="275" rx="645" ry="136" fill="url(#dawn)"/>${starlight}
     <g id="orb">${spot(1116,91,188,'url(#aura)',1)}${spot(1116,91,76,'url(#aura)',.8)}${disk}</g>
     <g fill="${paper}" opacity="${day ? .43 : .15}">${repeat(22, i=>{
       const x = Math.round(random()*1600), y=Math.round(110+random()*111), w=Math.round(40+random()*211);
