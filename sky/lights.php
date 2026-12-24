@@ -26,9 +26,9 @@ function lights(array $weeks): string {
         $power = log1p($count) / $scale;
         $x = 558 + $i * 10 + (7 * $i % 5);
         $y = 284 - round(abs($i - 25) * .76) - (5 * $i % 7);
-        $r = round(.9 + $power, 1);
-        $glow = round(2 + 6 * $power);
-        $opacity = round(.28 + .64 * $power, 2);
+        $r = round(.9 + $power, 3);
+        $glow = round(2 + 6 * $power, 3);
+        $opacity = round(.28 + .64 * $power, 4);
         $svg .= '<g opacity="'.$opacity.'"><circle cx="'.$x.'" cy="'.$y.'" r="'.$glow.'" fill="url(#lamp)"/>'.
                 '<circle cx="'.$x.'" cy="'.$y.'" r="'.$r.'" fill="#fff6b7"/></g>';
     }

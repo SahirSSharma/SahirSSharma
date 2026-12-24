@@ -16,6 +16,7 @@ check(weeklyCounts($calendar) === [0, 1211]);
 check(weeklyCounts('Unavailable') === []);
 check(lights(array_fill(0, 52, 0)) === '');
 check(substr_count(lights([1, 0, 20]), 'url(#lamp)') === 2);
+check(lights([800, 300]) !== lights([800, 301]));
 for ($i = 2; $i <= 52; $i++) $calendar .= cell(3, $i, '4 contributions');
 check(count(weeklyCounts($calendar)) === 52 && weeklyCounts($calendar)[0] === 1211);
 require __DIR__.'/weather.php';
